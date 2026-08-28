@@ -42,3 +42,30 @@ flowchart TD
     EF -->|Lee / Escribe| DB
     App -->|Consulta catálogo| OFF
 ```
+
+## Diagrama UML de Despliegue Conceptual
+
+```mermaid
+flowchart TD
+    %% Definición de Nodos (Dispositivos / Servidores)
+    subgraph ClientNode [Dispositivo del Usuario]
+        Browser["Navegador Web<br/>(Ejecuta Angular)"]
+    end
+
+    subgraph AppServerNode [Servidor de Aplicación]
+        Backend["ASP.NET Core / ABP<br/>(HttpApi, Application, Domain, EF)"]
+    end
+
+    subgraph DBServerNode [Servidor de Base de Datos]
+        Database[("Motor de Base de Datos")]
+    end
+
+    subgraph ExternalNode [Sistema Externo]
+        OFFAPI["API de Open Food Facts"]
+    end
+
+    %% Conexiones rotuladas entre nodos
+    ClientNode -->|HTTPS| AppServerNode
+    AppServerNode -->|Conexión a BD| DBServerNode
+    AppServerNode -->|HTTPS| ExternalNode
+```
