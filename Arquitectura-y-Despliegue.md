@@ -17,3 +17,28 @@ Para evitar que el código se mezcle, el monolito mantiene una estricta separaci
 ### Evaluación de la arquitectura
 * **Ventaja principal:** Al mantener todo centralizado, se logra una **menor complejidad** general al momento de desarrollar, realizar pruebas y ejecutar despliegues durante el transcurso de la cursada.
 * **Riesgo principal:** El mayor peligro es generar **acoplamiento interno**. Si como equipo no respetamos estrictamente las responsabilidades y fronteras de cada capa, el código terminará enredado y será difícil de mantener.
+
+## Diagrama UML de Componentes
+
+```mermaid
+flowchart TD
+    %% Definición de componentes principales
+    UI["«Component»<br/>Angular"]
+    API["«Component»<br/>HttpApi / Host"]
+    App["«Component»<br/>Application"]
+    Dom["«Component»<br/>Domain"]
+    EF["«Component»<br/>EntityFrameworkCore"]
+    
+    %% Base de datos y Sistemas externos
+    DB[("«Database»<br/>Base de Datos")]
+    OFF["«External System»<br/>Open Food Facts"]
+
+    %% Conexiones simples de colaboración
+    UI -->|Consume API| API
+    API -->|Delega casos de uso| App
+    App -->|Coordina reglas de negocio| Dom
+    EF -->|Depende del modelo| Dom
+    App -->|Utiliza repositorios| EF
+    EF -->|Lee / Escribe| DB
+    App -->|Consulta catálogo| OFF
+```
