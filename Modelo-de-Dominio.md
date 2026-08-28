@@ -7,28 +7,42 @@
 
 ### Diagrama Conceptual de Clases
 ```mermaid
+
 classDiagram
-    %% Límite del Aggregate
+    %% Límite visual del Aggregate principal (Pantry)
     namespace Pantry_Aggregate {
         class Pantry {
             <<AggregateRoot>>
-            +Guid Id
-            +String Name
-            +Guid OwnerId
+            +String id
+            +String name
+            +String ownerId
         }
+        
         class PantryItem {
             <<Entity>>
-            +Guid Id
-            +String ProductName
-            +Date ExpirationDate
+            +String id
+            +String productId
+            +Date expirationDate
         }
+        
         class Quantity {
             <<ValueObject>>
-            +Decimal Value
-            +String Unit
+            +Decimal value
+            +String unit
         }
     }
 
+    %% Límite visual de un segundo Aggregate (Product)
+    namespace Product_Aggregate {
+        class Product {
+            <<AggregateRoot>>
+            +String barcode
+            +String name
+            +String brand
+        }
+    }
+
+    %% Servicios y Repositorios aislados (sin métodos ni relaciones según consigna)
     class PantryAppService {
         <<ApplicationService>>
     }
@@ -37,5 +51,10 @@ classDiagram
         <<Repository>>
     }
 
+    class ProductRepository {
+        <<Repository>>
+    }
+
+    %% Relaciones de dominio con multiplicidades
     Pantry "1" *-- "*" PantryItem : contiene
     PantryItem "1" *-- "1" Quantity : tiene
