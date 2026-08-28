@@ -56,7 +56,7 @@ classDiagram
 
 ---
 
-## Invariantes
+## Invariantes:
 
 * Una cantidad no puede ser negativa.
 * Sólo el propietario puede modificar su despensa.
