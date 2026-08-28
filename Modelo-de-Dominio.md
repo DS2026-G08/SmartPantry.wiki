@@ -5,11 +5,10 @@
 4. Buscar un producto específico en la despensa.
 5. Actualizar preferencias de la despensa.
 
-### Diagrama Conceptual de Clases
-```mermaid
+## Diagrama UML de Clases Conceptual
 
+```mermaid
 classDiagram
-    %% Límite visual del Aggregate principal (Pantry)
     namespace Pantry_Aggregate {
         class Pantry {
             <<AggregateRoot>>
@@ -17,14 +16,12 @@ classDiagram
             +String name
             +String ownerId
         }
-        
         class PantryItem {
             <<Entity>>
             +String id
             +String productId
             +Date expirationDate
         }
-        
         class Quantity {
             <<ValueObject>>
             +Decimal value
@@ -32,7 +29,6 @@ classDiagram
         }
     }
 
-    %% Límite visual de un segundo Aggregate (Product)
     namespace Product_Aggregate {
         class Product {
             <<AggregateRoot>>
@@ -42,24 +38,25 @@ classDiagram
         }
     }
 
-    %% Servicios y Repositorios aislados (sin métodos ni relaciones según consigna)
     class PantryAppService {
         <<ApplicationService>>
     }
-
     class PantryRepository {
         <<Repository>>
     }
-
     class ProductRepository {
         <<Repository>>
     }
 
-    %% Relaciones de dominio con multiplicidades
     Pantry "1" *-- "*" PantryItem : contiene
     PantryItem "1" *-- "1" Quantity : tiene
+```
 
-*Lista de invariantes*
+*No se identificó un Domain Service necesario en este modelo inicial.*
+
+---
+
+## Invariantes
 
 * Una cantidad no puede ser negativa.
 * Sólo el propietario puede modificar su despensa.
