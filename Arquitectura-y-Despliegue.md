@@ -1,1 +1,19 @@
-link:
+# Arquitectura y Despliegue
+
+## Arquitectura Adoptada
+Para el desarrollo de SmartPantry hemos adoptado una arquitectura de **monolito en capas basado en ABP Application (Layered)**.
+
+A nivel de infraestructura y operaciones, esta arquitectura se caracteriza por centralizar todo el sistema en **un único backend desplegable, administrado bajo un solo repositorio de código y un único pipeline** de integración y despliegue continuo. En este modelo **no se utilizan microservicios ni módulos que deban desplegarse de manera independiente**.
+
+### Separación lógica de responsabilidades
+Para evitar que el código se mezcle, el monolito mantiene una estricta separación lógica dividida en Presentación, Aplicación, Dominio e Infraestructura. Cada parte asume un rol específico:
+
+* **Angular:** Implementa la interfaz de usuario con la que interactúa el cliente.
+* **HttpApi/Host:** Se encarga de exponer la API del backend.
+* **Application:** Funciona como el orquestador que coordina los diferentes casos de uso del sistema.
+* **Domain:** Es el núcleo del proyecto, donde se define el modelo y se alojan todas las reglas de negocio.
+* **EntityFrameworkCore:** Es el encargado de resolver la persistencia de los objetos en la base de datos.
+
+### Evaluación de la arquitectura
+* **Ventaja principal:** Al mantener todo centralizado, se logra una **menor complejidad** general al momento de desarrollar, realizar pruebas y ejecutar despliegues durante el transcurso de la cursada.
+* **Riesgo principal:** El mayor peligro es generar **acoplamiento interno**. Si como equipo no respetamos estrictamente las responsabilidades y fronteras de cada capa, el código terminará enredado y será difícil de mantener.
