@@ -58,3 +58,11 @@ classDiagram
     %% Relaciones de dominio con multiplicidades
     Pantry "1" *-- "*" PantryItem : contiene
     PantryItem "1" *-- "1" Quantity : tiene
+
+*Lista de invariantes*
+
+* Una cantidad no puede ser negativa.
+* Sólo el propietario puede modificar su despensa.
+* Un ítem activo no se duplica dentro de la misma despensa.
+* La fecha de vencimiento de un ítem no puede ser anterior a la fecha actual de ingreso.
+* Todo producto registrado en el sistema debe tener obligatoriamente un código de barras.
