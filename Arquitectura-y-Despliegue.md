@@ -40,8 +40,14 @@ flowchart TD
     EF -->|Depende del modelo| Dom
     App -->|Utiliza repositorios| EF
     EF -->|Lee / Escribe| DB
-    App -->|Consulta catálogo| OFF
+    API -->|Consulta catálogo| OFF
 ```
+
+### Nota: integración con Open Food Facts (RNF de Arquitectura)
+- **Application** define la interfaz `IExternalProductCatalogClient`. `ExternalProductAppService` y `ProductAppService` dependen sólo de ella: no conocen `HttpClient`, las URLs ni el JSON del proveedor.
+- **HttpApi.Host** tiene la implementación, `OpenFoodFactsProductCatalogClient`. Es la única clase que conoce las URLs (Product Opener v3 y Search-a-licious), los códigos HTTP y el formato de la respuesta.
+- La implementación se registra con `IHttpClientFactory` en `SmartPantryHttpApiHostModule`, con una URL base, un tiempo máximo de 15 s y un `User-Agent` que identifica a la aplicación.
+- Gracias a esa interfaz, las pruebas reemplazan el cliente por un mock y no dependen de Internet. Cambiar de proveedor sólo implicaría una nueva implementación en el Host.
 
 ## Diagrama UML de Despliegue Conceptual
 
