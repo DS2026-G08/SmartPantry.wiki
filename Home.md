@@ -6,3 +6,4 @@ A continuación se encuentra la documentación inicial del proyecto:
 
 * 📦 [[Modelo de Dominio]]
 * 🏗️ [[Arquitectura y Despliegue]]
+* 📄 [[Documento técnico]]
