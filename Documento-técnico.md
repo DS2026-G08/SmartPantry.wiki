@@ -63,8 +63,6 @@ Detalle y diagramas en [Arquitectura y Despliegue](Arquitectura-y-Despliegue). U
 | Catálogo | Editar y eliminar productos requieren permiso | El catálogo es compartido entre usuarios | #41 |
 | Limpieza | Se quitaron Books y Authors del tutorial de ABP | No forman parte del dominio | #44 |
 
-> **Para la defensa:** cada integrante explica al menos una decisión técnica y una funcionalidad de esta tabla. Conviene repartir las filas antes.
-
 ## 7. Pruebas y CI
 | Proyecto | Pruebas | Qué cubre |
 |---|---|---|
